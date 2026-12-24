@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipia Muse Work — Tableau complet Web Rénov</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<style>
+body{background:#07060d;color:#f4f2ff;font-family:system-ui,Arial,sans-serif;margin:0;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+h1 span{color:#22d3ee}
+.sub{color:#b9b3d9;font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#0d0a1f;border:1px solid #2a2350;border-radius:12px;padding:14px}
+.card b{font-size:26px;display:block;color:#fff}
+.card small{color:#b9b3d9}
+.acc{color:#22d3ee}.vio{color:#a78bfa}
+.bar{display:flex;align-items:flex-end;gap:14px;height:170px;margin:18px 0 4px}
+.col{flex:1;text-align:center}
+.col i{display:block;border-radius:8px 8px 0 0;margin:0 auto;width:70%}
+.lab{font-size:12px;color:#b9b3d9;margin-top:6px}
+.val{font-size:13px;font-weight:700}
+h2{font-size:16px;margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid #241d4a;padding:7px 6px;text-align:left}
+.note{color:#b9b3d9;font-size:12px;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>Clipia <span>Muse Work</span></h1>
+<div class="sub">Tableau complet Web Rénov par Clipia — historique rapatrié + campagne Noël du 24 décembre 2026. Mis à jour le 24/12/2026 à 15:54.</div>
+
+<h2>Historique — ancien tableau de bord (vérifié)</h2>
+<div class="grid">
+<div class="card"><b>705</b><small>prospects au total</small></div>
+<div class="card"><b class="vio">694</b><small>mails envoyés prouvés (Gmail, 7–17 nov. 2026)</small></div>
+<div class="card"><b>523</b><small>propositions envoyées</small></div>
+<div class="card"><b class="acc">28</b><small>prospects chauds à appeler / relancer</small></div>
+<div class="card"><b>11</b><small>réponses reçues</small></div>
+<div class="card"><b>12</b><small>STOP — ne jamais relancer</small></div>
+</div>
+
+<h2>Graphique des envois</h2>
+<div class="bar" id="bar"></div>
+<div class="note">Historique en violet, campagne du jour en cyan. « Mails lus » : non mesurable — aucun suivi de lecture n'existe, aucun chiffre n'est inventé.</div>
+
+<h2>Campagne Noël Bâtiment — aujourd'hui 24 décembre 2026</h2>
+<div class="grid">
+<div class="card"><b class="acc">29,90 €</b><small>création de site — offre 24 h, prix barrés 299,90 € / 399,90 €</small></div>
+<div class="card"><b>59,90 €/mois</b><small>abonnement : hébergement, maintenance, mises à jour, création d'outils et d'applications, accompagnement</small></div>
+<div class="card"><b id="env">0</b><small>mails de campagne envoyés (confirmés)</small></div>
+</div>
+<table>
+<tr><th>Offre</th><th>Lien de paiement</th></tr>
+<tr><td>Création de site — Noël Bâtiment 29,90 €</td><td><a style="color:#22d3ee" href="https://buy.stripe.com/00w3cvbctgMXabmahY4F20E">buy.stripe.com — 29,90 €</a></td></tr>
+<tr><td>Abonnement — 59,90 €/mois</td><td><a style="color:#22d3ee" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208">buy.stripe.com — 59,90 €/mois</a></td></tr>
+<tr><td>Création standard — 299,90 €</td><td><a style="color:#22d3ee" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207">buy.stripe.com — 299,90 €</a></td></tr>
+</table>
+<div class="note">TVA non applicable, art. 293 B du CGI. Version GitHub Pages : photographie du tableau au 24/12/2026 15:54 — la version vivante, rafraîchie toutes les 5 minutes, reste l'espace Clipia Muse Work dans Muse.</div>
+<script>
+var data=[["Envoyés",694,0],["À relancer",28,0],["Réponses",11,0],["STOP",12,0]];
+var max=694,bar=document.getElementById('bar');
+data.forEach(function(d){
+ var h1=Math.max(4,Math.round(d[1]/max*140)),h2=Math.max(0,Math.round(d[2]/max*140));
+ bar.innerHTML+='<div class="col"><div style="display:flex;align-items:flex-end;justify-content:center;gap:4px;height:140px"><i style="height:'+h1+'px;background:#7c3aed"></i><i style="height:'+Math.max(h2,2)+'px;background:#22d3ee"></i></div><div class="val">'+d[1]+' / '+d[2]+'</div><div class="lab">'+d[0]+'</div></div>';
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
+</script>
+</body>
+</html>
